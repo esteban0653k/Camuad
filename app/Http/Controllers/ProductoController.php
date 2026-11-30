@@ -7,7 +7,7 @@ use Illuminate\Http\Request;
 use App\Http\Requests\ProductoRequest;
 use App\Services\ProductoService;
 use Illuminate\Http\JsonResponse;
-use Illuminate\routing\Controllers\HasMiddleware;
+use Illuminate\Routing\Controllers\HasMiddleware;
 
 
 class ProductoController extends Controller implements HasMiddleware

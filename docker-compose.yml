@@ -7,6 +7,8 @@ services:
     working_dir: /var/www/html
     volumes:
       - .:/var/www/html
+      - vendor_data:/var/www/html/vendor
+      - ./docker/php.ini:/usr/local/etc/php/conf.d/99-app.ini:ro
     environment:
       DB_CONNECTION: pgsql
       DB_HOST: db
@@ -14,11 +16,13 @@ services:
       DB_DATABASE: camuad
       DB_USERNAME: camuad
       DB_PASSWORD: 1234
+      PHP_CLI_SERVER_WORKERS: 4
     ports:
       - "8000:8000"
     depends_on:
       - db
-    command: sh -c "composer install && php artisan serve --host=0.0.0.0 --port=8000"
+    command: >
+      sh -c "if [ ! -f vendor/autoload.php ] || [ ! -f vendor/composer/installed.json ] || [ composer.lock -nt vendor/composer/installed.json ]; then composer install --no-interaction --prefer-dist --optimize-autoloader --no-scripts; fi && php artisan package:discover --ansi && php artisan serve --host=0.0.0.0 --port=8000 --no-reload"
     networks:
       - red_api
 
@@ -51,6 +55,7 @@ services:
 
 volumes:
   pgdata_camuad:
+  vendor_data:
 
 networks:
   red_api:
