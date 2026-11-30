@@ -5,9 +5,21 @@ namespace App\Http\Controllers;
 use App\Http\Controllers\Controller;
 use App\Services\MovimientoService;
 use Illuminate\Http\Request;
+use App\Http\Controllers\Concerns\AuthorizesWithPermissions;
+use Illuminate\Routing\Controllers\HasMiddleware;
 
-class MovimientoController extends Controller
+class MovimientoController extends Controller implements HasMiddleware
 {
+    use AuthorizesWithPermissions;
+
+    public static function permissions(): array
+    {
+        return [
+            'index' => 'movimientos.view',
+            'show' => 'movimientos.view',
+        ];
+    }
+
     public function __construct(private MovimientoService $movimientoService)
     {
     }

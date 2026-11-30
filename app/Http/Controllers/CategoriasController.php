@@ -6,10 +6,25 @@ use App\Http\Requests\CategoriasRequest;
 use App\Services\CategoriasService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use App\Http\Controllers\Concerns\AuthorizesWithPermissions;
+use Illuminate\Routing\Controllers\HasMiddleware;
 
-class CategoriasController extends Controller
-
+class CategoriasController extends Controller implements HasMiddleware
 {
+    use AuthorizesWithPermissions;
+
+    public static function permissions(): array
+    {
+        return [
+            'index' => 'categorias.view',
+            'show' => 'categorias.view',
+            'conProductos' => 'categorias.view',
+            'store' => 'categorias.create',
+            'update' => 'categorias.update',
+            'destroy' => 'categorias.delete',
+        ];
+    }
+
     protected CategoriasService $categoriasService;
 
     public function __construct(CategoriasService $categoriasService)

@@ -5,8 +5,24 @@ use App\Http\Controllers\Controller;
 use App\Services\MarcaService;
 use App\Http\Requests\MarcaRequest;
 use Illuminate\Http\Request;
+use App\Http\Controllers\Concerns\AuthorizesWithPermissions;
+use Illuminate\Routing\Controllers\HasMiddleware;
 
-class MarcaController extends Controller {
+class MarcaController extends Controller implements HasMiddleware {
+    use AuthorizesWithPermissions;
+
+    public static function permissions(): array {
+        return [
+            'index' => 'marcas.view',
+            'show' => 'marcas.view',
+            'buscar' => 'marcas.view',
+            'conProductos' => 'marcas.view',
+            'store' => 'marcas.create',
+            'update' => 'marcas.update',
+            'destroy' => 'marcas.delete',
+        ];
+    }
+
     protected MarcaService $marcaService;
 
     public function __construct(MarcaService $marcaService) {

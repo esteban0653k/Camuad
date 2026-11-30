@@ -6,7 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\LoginRequest;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Validation\ValidationException;
-use PHPOpenSourceSaver\JWTAuth\Exceptions\JWTException;
+use Tymon\JWTAuth\Exceptions\JWTException;
 
 class AuthController extends Controller
 {
@@ -37,8 +37,8 @@ class AuthController extends Controller
 
         return response()->json([
             'user'        => $user,
-            'rol'         => method_exists($user, 'getRoleName') ? $user->getRoleName() : null,
-            'permissions' => method_exists($user, 'getPermissions') ? $user->getPermissions() : [],
+            'rol'         => method_exists($user, 'getRolNombre') ? $user->getRolNombre() : null,
+            'permissions' => method_exists($user, 'getPermission') ? $user->getPermission() : [],
         ], 200);
     }
 
@@ -89,7 +89,7 @@ class AuthController extends Controller
                 'nombre'      => $user->nombre ?? $user->name,
                 'email'       => $user->email,
                 'rol'         => method_exists($user, 'getRolNombre') ? $user->getRolNombre() : null,
-                'permissions' => method_exists($user, 'getPermissions') ? $user->getPermissions() : [],
+                'permissions' => method_exists($user, 'getPermission') ? $user->getPermission() : [],
             ],
         ], 200);
     }

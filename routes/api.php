@@ -23,12 +23,13 @@ Route::prefix('v1')->group(function () {
     // Endpoint de entrada (público)
     Route::post('auth/login', [AuthController::class, 'login']);
 
-    // Rutas de sesión protegidas con JWT
-    Route::middleware('auth:api')->prefix('auth')->group(function () {
-        Route::get('me', [AuthController::class, 'me']);
-        Route::post('logout', [AuthController::class, 'logout']);
-        Route::post('refresh', [AuthController::class, 'refresh']);
-    });
+    // Rutas protegidas con JWT
+    Route::middleware('auth:api')->group(function () {
+        Route::prefix('auth')->group(function () {
+            Route::get('me', [AuthController::class, 'me']);
+            Route::post('logout', [AuthController::class, 'logout']);
+            Route::post('refresh', [AuthController::class, 'refresh']);
+        });
 
     // Api Compra Proveedor
     Route::get('compra_proveedor/pendientes', [CompraProveedorController::class, 'listarPendientes']);
@@ -83,6 +84,7 @@ Route::prefix('v1')->group(function () {
     // Api Usuarios
     Route::apiResource('usuarios', UsuarioController::class);
 
-    // Api Roles
-    Route::apiResource('roles', RolController::class);
+        // Api Roles
+        Route::apiResource('roles', RolController::class);
+    });
 });

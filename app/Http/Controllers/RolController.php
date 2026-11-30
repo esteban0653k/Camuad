@@ -5,9 +5,24 @@ namespace App\Http\Controllers;
 use App\Http\Requests\RolRequest;
 use App\Services\RolService;
 use Illuminate\Http\JsonResponse;
+use App\Http\Controllers\Concerns\AuthorizesWithPermissions;
+use Illuminate\Routing\Controllers\HasMiddleware;
 
-class RolController extends Controller
+class RolController extends Controller implements HasMiddleware
 {
+    use AuthorizesWithPermissions;
+
+    public static function permissions(): array
+    {
+        return [
+            'index' => 'roles.view',
+            'show' => 'roles.view',
+            'store' => 'roles.create',
+            'update' => 'roles.update',
+            'destroy' => 'roles.delete',
+        ];
+    }
+
     public function __construct(
         protected RolService $service
     ) {}

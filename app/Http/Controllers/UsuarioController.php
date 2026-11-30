@@ -5,9 +5,24 @@ namespace App\Http\Controllers;
 use App\Http\Requests\UsuarioRequest;
 use App\Services\UsuarioService;
 use Illuminate\Http\JsonResponse;
+use App\Http\Controllers\Concerns\AuthorizesWithPermissions;
+use Illuminate\Routing\Controllers\HasMiddleware;
 
-class UsuarioController extends Controller
+class UsuarioController extends Controller implements HasMiddleware
 {
+    use AuthorizesWithPermissions;
+
+    public static function permissions(): array
+    {
+        return [
+            'index' => 'usuarios.view',
+            'show' => 'usuarios.view',
+            'store' => 'usuarios.create',
+            'update' => 'usuarios.update',
+            'destroy' => 'usuarios.delete',
+        ];
+    }
+
     public function __construct(
         protected UsuarioService $service
     ) {}
