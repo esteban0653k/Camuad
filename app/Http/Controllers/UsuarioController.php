@@ -2,10 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Controllers\Concerns\AuthorizesWithPermissions;
 use App\Http\Requests\UsuarioRequest;
 use App\Services\UsuarioService;
 use Illuminate\Http\JsonResponse;
-use App\Http\Controllers\Concerns\AuthorizesWithPermissions;
 use Illuminate\Routing\Controllers\HasMiddleware;
 
 class UsuarioController extends Controller implements HasMiddleware
@@ -15,11 +15,11 @@ class UsuarioController extends Controller implements HasMiddleware
     public static function permissions(): array
     {
         return [
-            'index' => 'usuarios.view',
-            'show' => 'usuarios.view',
-            'store' => 'usuarios.create',
-            'update' => 'usuarios.update',
-            'destroy' => 'usuarios.delete',
+            'index' => 'usuario.view',
+            'show' => 'usuario.view',
+            'store' => 'usuario.create',
+            'update' => 'usuario.update',
+            'destroy' => 'usuario.delete',
         ];
     }
 
