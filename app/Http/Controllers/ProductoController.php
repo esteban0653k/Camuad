@@ -7,7 +7,7 @@ use Illuminate\Http\Request;
 use App\Http\Requests\ProductoRequest;
 use App\Services\ProductoService;
 use Illuminate\Http\JsonResponse;
-use Illuminate\routing\Controllers\HasMiddleware;
+use Illuminate\Routing\Controllers\HasMiddleware;
 
 
 class ProductoController extends Controller implements HasMiddleware
@@ -18,14 +18,14 @@ class ProductoController extends Controller implements HasMiddleware
     public static function permissions(): array
     {
         return [
-            'index' => 'productos.view',
-            'show' => 'productos.view',
-            'store' => 'productos.create',
-            'update' => 'productos.update',
-            'destroy' => 'productos.delete',
-            'buscarPorNombre' => 'productos.view',
-            'descontarStock' => 'productos.update',
-            'reabastecerStock' => 'productos.update',
+            'index' => 'products.view',
+            'show' => 'products.view',
+            'store' => 'products.create',
+            'update' => 'products.update',
+            'destroy' => 'products.delete',
+            'buscarPorNombre' => 'products.view',
+            'descontarStock' => 'products.update',
+            'reabastecerStock' => 'products.update',
         ];
     }
 

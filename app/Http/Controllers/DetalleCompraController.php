@@ -2,14 +2,16 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Controllers\Concerns\AuthorizesWithPermissions;
 use Illuminate\Support\Facades\DB;
 use App\Services\DetalleCompraService;
 use App\Services\CompraProveedorService;
 use App\Http\Requests\DetalleCompraRequest;
-use App\Http\Controllers\Concerns\AuthorizesWithPermissions;
 use Illuminate\Routing\Controllers\HasMiddleware;
 
+
 class DetalleCompraController extends Controller implements HasMiddleware
+
 {
     use AuthorizesWithPermissions;
 
@@ -17,15 +19,13 @@ class DetalleCompraController extends Controller implements HasMiddleware
     {
         return [
             'index' => 'detalle_compra.view',
-            'show' => 'detalle_compra.view',
-            'listarPorCompra' => 'detalle_compra.view',
-            'listarPorSku' => 'detalle_compra.view',
+            'show' => 'detalle_compra.view', 
             'store' => 'detalle_compra.create',
             'update' => 'detalle_compra.update',
             'destroy' => 'detalle_compra.delete',
         ];
     }
-
+    
     public function __construct(
         private DetalleCompraService $detalleService,
         private CompraProveedorService $compraService

@@ -2,22 +2,26 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Controllers\Concerns\AuthorizesWithPermissions;
 use App\Http\Controllers\Controller;
 use App\Services\DetalleVentaService;
 use App\Http\Requests\DetalleVentaRequest;
-use App\Http\Controllers\Concerns\AuthorizesWithPermissions;
 use Illuminate\Routing\Controllers\HasMiddleware;
 
+
 class DetalleVentaController extends Controller implements HasMiddleware
+
 {
     use AuthorizesWithPermissions;
 
     public static function permissions(): array
     {
         return [
-            'index' => 'detalles_venta.view',
-            'show' => 'detalles_venta.view',
-            'update' => 'detalles_venta.update',
+            'index' => 'detalle_venta.view',
+            'show' => 'detalle_venta.view', 
+            'store' => 'detalle_venta.create',
+            'update' => 'detalle_venta.update',
+            'destroy' => 'detalle_venta.delete',
         ];
     }
 

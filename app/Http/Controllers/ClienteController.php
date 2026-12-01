@@ -2,30 +2,30 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Controllers\Concerns\AuthorizesWithPermissions;
 use App\Http\Controllers\Controller;
 use App\Services\ClienteService;
 use App\Http\Requests\ClienteRequest;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use App\Http\Controllers\Concerns\AuthorizesWithPermissions;
 use Illuminate\Routing\Controllers\HasMiddleware;
 
+
 class ClienteController extends Controller implements HasMiddleware
+
 {
     use AuthorizesWithPermissions;
 
     public static function permissions(): array
     {
         return [
-            'index' => 'clientes.view',
-            'show' => 'clientes.view',
-            'getNombre' => 'clientes.view',
-            'store' => 'clientes.create',
-            'update' => 'clientes.update',
-            'destroy' => 'clientes.delete',
+            'index' => 'cliente.view',
+            'show' => 'cliente.view', 
+            'store' => 'cliente.create',
+            'update' => 'cliente.update',
+            'destroy' => 'cliente.delete',
         ];
     }
-
     public function __construct(private ClienteService $clienteService)
     {
     }

@@ -2,10 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Controllers\Concerns\AuthorizesWithPermissions;
 use App\Http\Controllers\Controller;
 use App\Services\TipoMovimientoService;
 use App\Http\Requests\TipoMovimientoRequest;
-use App\Http\Controllers\Concerns\AuthorizesWithPermissions;
 use Illuminate\Routing\Controllers\HasMiddleware;
 
 class TipoMovimientoController extends Controller implements HasMiddleware
@@ -15,14 +15,13 @@ class TipoMovimientoController extends Controller implements HasMiddleware
     public static function permissions(): array
     {
         return [
-            'index' => 'tipos_movimiento.view',
-            'show' => 'tipos_movimiento.view',
-            'store' => 'tipos_movimiento.create',
-            'update' => 'tipos_movimiento.update',
-            'destroy' => 'tipos_movimiento.delete',
+            'index' => 'tipo_movimiento.view',
+            'show' => 'tipo_movimiento.view',
+            'store' => 'tipo_movimiento.create',
+            'update' => 'tipo_movimiento.update',
+            'destroy' => 'tipo_movimiento.delete',
         ];
     }
-
     public function __construct(private TipoMovimientoService $tipoMovimientoService)
     {
     }
